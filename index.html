@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্রজাপতি মডেল একাডেমি | সাগরদাঁড়ি, কেশবপুর, যশোর</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --soft: #f0fdfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hind Siliguri", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid #ccfbf1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0;
+      background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      line-height: 1.22;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+    }
+
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Notice Ticker */
+    .ticker-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 0;
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ticker-tag {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+
+    .ticker-track {
+      overflow: hidden;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerMove 18s linear infinite;
+      font-weight: 500;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 1.7rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .notice-date {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      border: 1px solid #99f6e4;
+    }
+
+    .role {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .phone {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Admission Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.94rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.96rem;
+      background: #fff;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Footer & Admin */
+    footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 36px 0;
+      margin-top: 24px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .lock-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: min(640px, 100%);
+      background: #fff;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .admin-section {
+      display: none;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .admin-box {
+      background: var(--soft);
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle { display: inline-block; }
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 10px;
+      }
+      nav.open { display: flex; }
+      .nav-wrap { flex-wrap: wrap; }
+      .hero-grid, .grid-3, .grid-4, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+            <path d="M32 34C22 14 6 12 8 28C10 40 22 40 32 34Z" fill="#0f766e"/>
+            <path d="M32 34C42 14 58 12 56 28C54 40 42 40 32 34Z" fill="#14b8a6"/>
+            <path d="M32 35C23 39 14 53 23 56C29 58 31 46 32 35Z" fill="#f59e0b"/>
+            <path d="M32 35C41 39 50 53 41 56C35 58 33 46 32 35Z" fill="#fbbf24"/>
+            <rect x="30" y="18" width="4" height="28" rx="2" fill="#0f172a"/>
+          </svg>
+        </span>
+        <span>
+          <div class="brand-title">প্রজাপতি মডেল একাডেমি</div>
+          <div class="brand-sub">সাগরদাঁড়ি, কেশবপুর, যশোর</div>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button">মেনু</button>
+
+      <nav id="mainNav">
+        <a href="#notice-board">নোটিশ বোর্ড</a>
+        <a href="#teachers">শিক্ষকমণ্ডলী</a>
+        <a href="#admission">ভর্তি তথ্য</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticker-bar">
+    <div class="container ticker-inner">
+      <span class="ticker-tag">জরুরি নোটিশ</span>
+      <div class="ticker-track">
+        <span class="ticker-text" id="liveTickerText">
+          প্লে গ্রুপ থেকে পঞ্চম শ্রেণি পর্যন্ত নতুন শিক্ষাবর্ষের ভর্তি চলছে। নির্ধারিত সময়ে অভিভাবক সভা অনুষ্ঠিত হবে।
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">প্লে গ্রুপ থেকে ৫ম শ্রেণি</span>
+        <h1>স্নেহ, শৃঙ্খলা ও আধুনিক শিক্ষায় গড়ে উঠুক আগামী প্রজন্ম</h1>
+        <p>
+          সাগরদাঁড়ি, কেশবপুর, যশোরে অবস্থিত প্রজাপতি মডেল একাডেমি শিশুদের ভিত্তি মজবুত করতে নিরাপদ পরিবেশ ও আন্তরিক পাঠদানে অঙ্গীকারবদ্ধ।
+        </p>
+        <div class="btn-row">
+          <a href="#admission" class="btn btn-primary">ভর্তির আবেদন করুন</a>
+          <a href="#teachers" class="btn btn-outline">শিক্ষকমণ্ডলী দেখুন</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <strong>একাডেমিক এক নজরে</strong>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num">প্লে – ৫ম</div>
+            <div class="stat-label">পাঠদান শ্রেণি</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">১,২৫০+</div>
+            <div class="stat-label">অভিভাবক ডেমো রেকর্ড</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">নিরাপদ</div>
+            <div class="stat-label">শিশুবান্ধব ক্যাম্পাস</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">নিয়মিত</div>
+            <div class="stat-label">এসএমএস ও নোটিশ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notice-board">
+    <div class="container">
+      <div class="section-head">
+        <h2>ডিজিটাল নোটিশ বোর্ড</h2>
+        <p>স্কুলের সর্বশেষ ঘোষণা, ছুটির তথ্য ও পরীক্ষার নির্দেশনা এখানে প্রকাশিত হয়।</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="notice-date">নোটিশ ০১</div>
+          <h3>নতুন শিক্ষাবর্ষের ভর্তি ফরম বিতরণ</h3>
+          <p>প্লে গ্রুপ থেকে পঞ্চম শ্রেণি পর্যন্ত ভর্তি ফরম অফিস চলাকালীন সময়ে সংগ্রহ ও জমা দেওয়া যাবে।</p>
+        </div>
+        <div class="card">
+          <div class="notice-date">নোটিশ ০২</div>
+          <h3>অভিভাবক মতবিনিময় সভা</h3>
+          <p>শিক্ষার্থীদের পাঠোন্নতি ও শৃঙ্খলা বিষয়ে অভিভাবকদের সাথে জরুরি আলোচনা সভা আয়োজন করা হবে।</p>
+        </div>
+        <div class="card">
+          <div class="notice-date">নোটিশ ০৩</div>
+          <h3>পোশাক ও পরিচয়পত্র নির্দেশনা</h3>
+          <p>প্রতিদিন নির্ধারিত স্কুল ড্রেস ও পরিচয়পত্রসহ শিক্ষার্থীদের উপস্থিত থাকার অনুরোধ করা হচ্ছে।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teachers" style="background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <h2>আমাদের শিক্ষকমণ্ডলী</h2>
+        <p>পরবর্তীতে শিক্ষকদের আসল নাম, পদবি ও মোবাইল নম্বর এই কার্ডগুলোতে যুক্ত করা হবে।</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="avatar">শি ১</div>
+          <h3>শিক্ষক/শিক্ষিকা ০১</h3>
+          <div class="role">প্রধান শিক্ষক (ডেমো)</div>
+          <div class="phone">মোবাইল: ০১৭XX-XXXXXX</div>
+        </div>
+        <div class="card">
+          <div class="avatar">শি ২</div>
+          <h3>শিক্ষক/শিক্ষিকা ০২</h3>
+          <div class="role">সহকারী শিক্ষক (ডেমো)</div>
+          <div class="phone">মোবাইল: ০১৭XX-XXXXXX</div>
+        </div>
+        <div class="card">
+          <div class="avatar">শি ৩</div>
+          <h3>শিক্ষক/শিক্ষিকা ০৩</h3>
+          <div class="role">সহকারী শিক্ষক (ডেমো)</div>
+          <div class="phone">মোবাইল: ০১৭XX-XXXXXX</div>
+        </div>
+        <div class="card">
+          <div class="avatar">শি ৪</div>
+          <h3>শিক্ষক/শিক্ষিকা ০৪</h3>
+          <div class="role">সহকারী শিক্ষক (ডেমো)</div>
+          <div class="phone">মোবাইল: ০১৭XX-XXXXXX</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admission">
+    <div class="container">
+      <div class="section-head">
+        <h2>অনলাইন ভর্তি প্রাথমিক তথ্য</h2>
+        <p>ভর্তি সংক্রান্ত প্রাথমিক আবেদনটি নিচে পূরণ করুন।</p>
+      </div>
+      <div class="card">
+        <form id="admissionForm" class="form-grid">
+          <div>
+            <label for="studentName">শিক্ষার্থীর নাম</label>
+            <input id="studentName" type="text" required placeholder="শিক্ষার্থীর পুরো নাম লিখুন" />
+          </div>
+          <div>
+            <label for="studentClass">ভর্তিচ্ছু শ্রেণি</label>
+            <select id="studentClass" required>
+              <option value="">শ্রেণি নির্বাচন করুন</option>
+              <option>প্লে গ্রুপ</option>
+              <option>নার্সারি</option>
+              <option>কেজি (KG)</option>
+              <option>প্রথম শ্রেণি</option>
+              <option>দ্বিতীয় শ্রেণি</option>
+              <option>তৃতীয় শ্রেণি</option>
+              <option>চতুর্থ শ্রেণি</option>
+              <option>পঞ্চম শ্রেণি</option>
+            </select>
+          </div>
+          <div>
+            <label for="guardianName">অভিভাবকের নাম</label>
+            <input id="guardianName" type="text" required placeholder="পিতা বা মাতার নাম" />
+          </div>
+          <div>
+            <label for="guardianPhone">মোবাইল নম্বর</label>
+            <input id="guardianPhone" type="tel" required placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="full">
+            <button type="submit" class="btn btn-primary">আবেদন জমা দিন</button>
+            <div class="status-msg" id="admissionStatus">আপনার প্রাথমিক আবেদনটি গৃহীত হয়েছে (ডেমো)।</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container footer-bottom">
+      <div>
+        <strong>প্রজাপতি মডেল একাডেমি</strong> — সাগরদাঁড়ি, কেশবপুর, যশোর
+      </div>
+      <button class="lock-btn" id="openAdminBtn" type="button">🔒 অ্যাডমিন প্যানেল</button>
+    </div>
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3>অ্যাডমিন প্যানেল</h3>
+        <button class="btn btn-outline" id="closeAdminBtn" type="button">বন্ধ করুন</button>
+      </div>
+
+      <div id="pinStep">
+        <label for="adminPin">অ্যাডমিন পিন দিন</label>
+        <div style="display:flex; gap:10px;">
+          <input id="adminPin" type="password" placeholder="পিন লিখুন" />
+          <button class="btn btn-primary" id="verifyPinBtn" type="button">প্রবেশ</button>
+        </div>
+        <div id="pinError" style="color:#b91c1c; font-size:0.9rem; margin-top:6px; display:none;">
+          ভুল পিন দেওয়া হয়েছে।
+        </div>
+      </div>
+
+      <div class="admin-section" id="adminPanelContent">
+        <div class="admin-box">
+          <h4 style="margin-bottom:8px;">চলমান ডিজিটাল নোটিশ পরিবর্তন করুন</h4>
+          <textarea id="noticeInput" rows="3" placeholder="নতুন নোটিশ লিখুন..."></textarea>
+          <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="saveNoticeBtn" type="button">নোটিশ সেভ করুন</button>
+            <span id="noticeSavedMsg" style="color:#065f46; font-weight:600; display:none;">সেভ হয়েছে (লোকাল ব্রাউজারে)।</span>
+          </div>
+        </div>
+
+        <div class="admin-box">
+          <h4 style="margin-bottom:8px;">বাল্ক এসএমএস প্যানেল (ডেমো — মোট ১,২৫০ জন)</h4>
+          <label for="smsGroup">প্রাপক শ্রেণি নির্বাচন করুন</label>
+          <select id="smsGroup" style="margin-bottom:10px;">
+            <option value="১২০">প্লে গ্রুপ (১২০ জন)</option>
+            <option value="১৫০">নার্সারি (১৫০ জন)</option>
+            <option value="১৮০">কেজি / KG (১৮০ জন)</option>
+            <option value="১৫০">প্রথম শ্রেণি (১৫০ জন)</option>
+            <option value="১৬০">দ্বিতীয় শ্রেণি (১৬০ জন)</option>
+            <option value="১৬৫">তৃতীয় শ্রেণি (১৬৫ জন)</option>
+            <option value="১৬৫">চতুর্থ শ্রেণি (১৬৫ জন)</option>
+            <option value="১৬০">পঞ্চম শ্রেণি (১৬০ জন)</option>
+            <option value="৮০০">১ম – ৫ম শ্রেণির অভিভাবক একসাথে (৮০০ জন)</option>
+          </select>
+          <label for="smsMessage">এসএমএস বার্তা</label>
+          <textarea id="smsMessage" rows="3" placeholder="অভিভাবকদের পাঠানোর বার্তা লিখুন..."></textarea>
+          <div style="margin-top:10px;">
+            <button class="btn btn-primary" id="sendSmsBtn" type="button">ডেমো এসএমএস পাঠান</button>
+            <div id="smsStatus" style="margin-top:8px; color:#065f46; font-weight:600; display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "2027";
+    const NOTICE_KEY = "projapoti_live_notice_v1";
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
+
+    const liveTickerText = document.getElementById("liveTickerText");
+    const noticeInput = document.getElementById("noticeInput");
+    const savedNotice = localStorage.getItem(NOTICE_KEY);
+    if (savedNotice) {
+      liveTickerText.textContent = savedNotice;
+      noticeInput.value = savedNotice;
+    } else {
+      noticeInput.value = liveTickerText.textContent.trim();
+    }
+
+    const adminModal = document.getElementById("adminModal");
+    const openAdminBtn = document.getElementById("openAdminBtn");
+    const closeAdminBtn = document.getElementById("closeAdminBtn");
+    const verifyPinBtn = document.getElementById("verifyPinBtn");
+    const adminPinInput = document.getElementById("adminPin");
+    const pinError = document.getElementById("pinError");
+    const adminPanelContent = document.getElementById("adminPanelContent");
+
+    openAdminBtn.addEventListener("click", () => {
+      adminModal.classList.add("active");
+      adminPinInput.value = "";
+      pinError.style.display = "none";
+      adminPanelContent.style.display = "none";
+      document.getElementById("pinStep").style.display = "block";
+    });
+
+    closeAdminBtn.addEventListener("click", () => adminModal.classList.remove("active"));
+    adminModal.addEventListener("click", (e) => {
+      if (e.target === adminModal) adminModal.classList.remove("active");
+    });
+
+    verifyPinBtn.addEventListener("click", () => {
+      if (adminPinInput.value.trim() === ADMIN_PIN) {
+        pinError.style.display = "none";
+        document.getElementById("pinStep").style.display = "none";
+        adminPanelContent.style.display = "block";
+      } else {
+        pinError.style.display = "block";
+      }
+    });
+
+    document.getElementById("saveNoticeBtn").addEventListener("click", () => {
+      const val = noticeInput.value.trim();
+      if (!val) return;
+      localStorage.setItem(NOTICE_KEY, val);
+      liveTickerText.textContent = val;
+      const msg = document.getElementById("noticeSavedMsg");
+      msg.style.display = "inline";
+      setTimeout(() => { msg.style.display = "none"; }, 2500);
+    });
+
+    document.getElementById("sendSmsBtn").addEventListener("click", () => {
+      const select = document.getElementById("smsGroup");
+      const count = select.value;
+      const label = select.options[select.selectedIndex].text;
+      const text = document.getElementById("smsMessage").value.trim();
+      const status = document.getElementById("smsStatus");
+      if (!text) {
+        status.textContent = "আগে এসএমএস বার্তা লিখুন।";
+        status.style.display = "block";
+        return;
+      }
+      status.textContent = `ডেমো সম্পন্ন: "${label}" (${count} জন অভিভাবক)-এর কাছে বার্তা কিউতে রাখা হয়েছে।`;
+      status.style.display = "block";
+    });
+
+    document.getElementById("admissionForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("admissionStatus").style.display = "block";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
